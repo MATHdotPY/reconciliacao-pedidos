@@ -15,7 +15,7 @@ Os arquivos em `data/` são mantidos exatamente como recebidos.
 ## Plano
 
 1. [x] Explorar os dados e mapear os problemas de qualidade.
-2. [ ] Reconstruir, a partir do log, o estado atual de cada pedido.
+2. [x] Reconstruir, a partir do log, o estado atual de cada pedido.
 3. [ ] Comparar com o destino e classificar as divergências.
 4. [ ] Documentar decisões, premissas e limitações.
 
