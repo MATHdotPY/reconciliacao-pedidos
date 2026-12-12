@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Banco local do DuckDB, caso algum dia seja gravado em arquivo
+*.duckdb
+*.duckdb.wal
+
+# Editor e sistema
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
