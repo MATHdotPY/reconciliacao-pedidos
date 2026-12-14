@@ -1,0 +1,14 @@
+id_pedido,tipo_divergencia,valor_origem,valor_destino,detalhe
+10023,DATA_MAIS_ANTIGA_NO_DESTINO,2026-05-25 11:30:00,2026-05-19 02:30:00,conteúdo igual; destino ficou com a data de um evento anterior idêntico
+10053,DATA_MAIS_RECENTE_NO_DESTINO,2026-06-28 14:52:00,2026-07-10 14:52:00,conteúdo igual; só a data do destino é posterior ao último evento
+10060,DATA_MAIS_RECENTE_NO_DESTINO,2026-06-13 16:58:00,2026-07-20 16:58:00,conteúdo igual; só a data do destino é posterior ao último evento
+10129,DATA_MAIS_RECENTE_NO_DESTINO,2026-07-01 00:27:00,2026-07-21 00:27:00,conteúdo igual; só a data do destino é posterior ao último evento
+10054,EMPATE_DE_HORARIO_NA_ORIGEM,"[('PAGO', 4096.05), ('ENVIADO', 3792.64)]",PAGO | R$ 4096.05 | cliente 527,dois eventos no mesmo instante; destino bate com um deles
+10105,EMPATE_DE_HORARIO_NA_ORIGEM,"[('PAGO', 6125.21), ('ENVIADO', 6615.23)]",ENVIADO | R$ 6615.23 | cliente 514,dois eventos no mesmo instante; destino bate com um deles
+10149,EMPATE_DE_HORARIO_NA_ORIGEM,"[('PAGO', 3378.8), ('CANCELADO', 3649.1)]",CANCELADO | R$ 3649.10 | cliente 506,dois eventos no mesmo instante; destino bate com um deles
+10031,VALOR_DIFERENCA_DE_CENTAVOS,1178.43,1178.42,diferença de -0.01; tratado como arredondamento
+10045,VALOR_DIFERENCA_DE_CENTAVOS,1700.76,1700.77,diferença de +0.01; tratado como arredondamento
+10141,VALOR_DIFERENCA_DE_CENTAVOS,2840.77,2840.78,diferença de +0.01; tratado como arredondamento
+10064,VALOR_NULO_NA_ORIGEM,nulo,0.0,origem sem valor; destino gravou um número
+10098,VALOR_NULO_NA_ORIGEM,nulo,0.0,origem sem valor; destino gravou um número
+10119,VALOR_NULO_NA_ORIGEM,nulo,0.0,origem sem valor; destino gravou um número
