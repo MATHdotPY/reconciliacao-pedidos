@@ -1,6 +1,10 @@
-"""Executa as consultas de exploração (sql/00_exploracao.sql) sobre os CSVs.
+"""Roda as consultas de exploração direto sobre os arquivos CSV.
 
-Uso: python src/explorar.py
+Para executar: python src/explorar.py
+
+As consultas ficam em sql/00_exploracao.sql. Escrevi esse arquivo para
+funcionar tanto aqui, com o DuckDB, quanto no PostgreSQL. Este script
+só prepara os dados e mostra o resultado de cada consulta.
 """
 import re
 import sys
@@ -11,15 +15,20 @@ import duckdb
 RAIZ = Path(__file__).resolve().parent.parent
 ARQUIVO_SQL = RAIZ / "sql" / "00_exploracao.sql"
 
-# O terminal do Windows nem sempre usa UTF-8; sem isso, acentos quebram.
+# O terminal do Windows nem sempre usa UTF-8, e aí os acentos saem
+# quebrados. Essa linha resolve.
 sys.stdout.reconfigure(encoding="utf-8")
 
 
 def preparar_banco():
-    """Cria um banco em memória com os CSVs expostos como tabelas.
+    """Cria um banco temporário, em memória, com os dois CSVs como tabelas.
 
-    Tudo é lido como texto (all_varchar) para que nenhuma conversão
-    automática esconda um problema antes de ele ser visto.
+    Dou às tabelas os mesmos nomes que usei no PostgreSQL (pedidos_origem
+    e pedidos_destino), para o mesmo SQL rodar nos dois lugares.
+
+    Leio todas as colunas como texto de propósito: na exploração, quero
+    ver o dado exatamente como veio. Se o banco convertesse sozinho, um
+    status ' PAGO' com espaço, por exemplo, poderia passar despercebido.
     """
     banco = duckdb.connect()
     banco.execute("SET TimeZone = 'UTC'")
@@ -33,10 +42,11 @@ def preparar_banco():
 
 
 def separar_consultas(texto_sql):
-    """Divide o arquivo em consultas (separadas por ';').
+    """Quebra o arquivo SQL em consultas separadas.
 
-    O título de cada uma é o comentário numerado que a precede,
-    por exemplo '-- 1. Volume: ...'.
+    Cada consulta termina com ';'. Para o título, uso o comentário numerado
+    que vem antes dela (por exemplo, '-- 1. Volume: ...'), assim a saída
+    no terminal fica fácil de acompanhar.
     """
     consultas = []
     for bloco in texto_sql.split(";"):
